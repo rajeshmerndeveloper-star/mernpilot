@@ -1,0 +1,11 @@
+const router = require('express').Router()
+const { protect } = require('../middleware/authMiddleware')
+const c = require('../controllers/learnController')
+router.use(protect)
+router.get('/facts/:projectId',    c.getFacts)
+router.get('/briefing/:projectId', c.getBriefing)
+router.post('/briefing',           c.createBriefing)
+router.post('/explain',            c.explain)
+router.post('/trace',              c.trace)
+router.post('/quiz',               c.quiz)
+module.exports = router

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "deepwiki": {
+      "url": "https://mcp.deepwiki.com/mcp"
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "ms-learn": {
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}

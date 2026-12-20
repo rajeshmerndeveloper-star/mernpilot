@@ -1,0 +1,13 @@
+const router = require('express').Router()
+const { protect } = require('../middleware/authMiddleware')
+const { liveTask, createTask, listTasks, getTask, taskAction, deleteTask, getReport, saveReport } = require('../controllers/taskController')
+router.use(protect)
+router.post('/',            createTask)
+router.get('/',             listTasks)
+router.get('/:id/live',     liveTask)
+router.get('/:id',          getTask)
+router.post('/:id/action',  taskAction)
+router.get('/:id/report',   getReport)
+router.post('/:id/report/save', saveReport)
+router.delete('/:id',       deleteTask)
+module.exports = router

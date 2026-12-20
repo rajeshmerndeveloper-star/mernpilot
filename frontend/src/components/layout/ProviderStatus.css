@@ -1,0 +1,35 @@
+.ps-wrap { position: relative }
+.ps-pill { display:flex; align-items:center; gap:7px; padding:5px 11px; border-radius:20px; border:1px solid var(--border);
+  background:var(--cosmos); color:var(--t2); font:500 12px var(--font-ui); cursor:pointer; transition:.15s }
+.ps-pill:hover { border-color:var(--border2); color:var(--t1) }
+.ps-dot { width:7px; height:7px; border-radius:50%; background:var(--t4) }
+.ps-t-ok .ps-dot { background:var(--emerald); box-shadow:0 0 8px var(--emerald) }
+.ps-t-bad .ps-dot { background:var(--rose) }
+.ps-t-office { border-color:rgba(245,158,11,.5); color:var(--amber) }
+.ps-t-office .ps-dot { background:var(--amber) }
+.ps-panel { position:absolute; right:0; top:calc(100% + 8px); width:340px; z-index:60; padding:14px;
+  background:var(--space); border:1px solid var(--border); border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.55) }
+.ps-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px }
+.ps-title { font:600 13px var(--font-ui); color:var(--t1) }
+.ps-test { padding:4px 10px; border-radius:6px; border:1px solid var(--cyan); background:transparent; color:var(--cyan);
+  font:500 11px var(--font-ui); cursor:pointer }
+.ps-test:disabled { opacity:.5; cursor:wait }
+.ps-office { display:flex; gap:11px; align-items:flex-start; padding:10px; margin-bottom:12px; border-radius:8px; cursor:pointer;
+  background:var(--cosmos); border:1px solid var(--border); color:var(--t2); font-size:12px }
+.ps-office b { display:block; color:var(--t1); font-weight:600; margin-bottom:2px }
+.ps-office small { color:var(--t3); font-size:11px; line-height:1.4 }
+.ps-switch { flex:none; width:32px; height:18px; border-radius:10px; background:var(--rim); position:relative; margin-top:2px; transition:.2s }
+.ps-switch i { position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--t2); transition:.2s }
+.ps-switch.on { background:var(--amber) }
+.ps-switch.on i { left:16px; background:#111 }
+.ps-list { display:flex; flex-direction:column; gap:2px }
+.ps-row { display:grid; grid-template-columns:10px 96px 1fr; gap:8px; align-items:center; padding:6px 4px; font-size:12px }
+.ps-name { color:var(--t1); font-weight:500 }
+.ps-meta { color:var(--t3); font:11px var(--font-mono, 'JetBrains Mono', monospace); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.ps-led { width:8px; height:8px; border-radius:50% }
+.ps-led-off, .ps-led-blocked { background:var(--t4) }
+.ps-led-ready, .ps-led-ok { background:var(--emerald) }
+.ps-led-warn, .ps-led-cool { background:var(--amber) }
+.ps-led-bad { background:var(--rose) }
+.ps-hint { margin:10px 2px 0; font-size:11px; color:var(--amber) }
+.ps-hint code { color:var(--cyan) }

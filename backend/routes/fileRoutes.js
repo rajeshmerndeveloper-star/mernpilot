@@ -1,0 +1,10 @@
+const router = require('express').Router()
+const { protect } = require('../middleware/authMiddleware')
+const { getTree, readFile, saveFile, getHistory, restoreVersion } = require('../controllers/fileController')
+router.use(protect)
+router.get('/tree',     getTree)
+router.get('/read',     readFile)
+router.post('/save',    saveFile)
+router.get('/history',  getHistory)
+router.post('/restore', restoreVersion)
+module.exports = router

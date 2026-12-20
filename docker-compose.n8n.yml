@@ -1,0 +1,22 @@
+# Free, self-hosted n8n next to MERNPilot.   Start:  docker compose -f docker-compose.n8n.yml up -d     Open: http://localhost:5678
+# Put N8N_ENCRYPTION_KEY and N8N_WEBHOOK_SECRET in a root-level .env file (NOT committed) — see README.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: mernpilot-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:?set N8N_ENCRYPTION_KEY in .env (any long random string)}
+      - N8N_WEBHOOK_SECRET=${N8N_WEBHOOK_SECRET:?set N8N_WEBHOOK_SECRET in .env (same value as backend/.env)}
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false     # lets workflows read $env.N8N_WEBHOOK_SECRET
+      - GENERIC_TIMEZONE=Asia/Kolkata
+      - TZ=Asia/Kolkata
+    extra_hosts:
+      - "host.docker.internal:host-gateway"    # lets n8n reach MERNPilot on your PC (Linux; Docker Desktop has it already)
+    volumes:
+      - n8n_data:/home/node/.n8n
+    mem_limit: 700m                            # keeps an 8 GB laptop comfortable
+volumes:
+  n8n_data:
