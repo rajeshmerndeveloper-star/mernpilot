@@ -1,0 +1,34 @@
+.sec-panel { display:flex; flex-direction:column; height:100%; overflow-y:auto; padding:1.25rem; gap:1rem; }
+.sec-header { display:flex; align-items:center; gap:0.75rem; padding-bottom:0.75rem; border-bottom:1px solid var(--line); }
+.sec-avatar { width:38px; height:38px; display:flex; align-items:center; justify-content:center; background:var(--raised); border:1.5px solid var(--danger); border-radius:var(--r-md); font-size:1.1rem; }
+.sec-title { font-family:var(--font-head); font-weight:600; color:var(--t1); }
+.sec-sub { font-size:0.8rem; color:var(--t3); }
+
+.btn-scan { align-self:flex-start; background:var(--danger); color:var(--on-accent); padding:0.55rem 1.15rem; border-radius:var(--r-md); font-weight:600; font-size:0.85rem; }
+.btn-scan:disabled { opacity:0.5; cursor:not-allowed; }
+
+.sec-scorecard { display:flex; align-items:center; gap:1.25rem; background:var(--sunken); border:1px solid var(--line); border-radius:var(--r-lg); padding:1rem; }
+.sec-score { font-family:var(--font-head); font-size:2rem; font-weight:700; color:var(--score-color); width:64px; height:64px; display:flex; align-items:center; justify-content:center; border:3px solid var(--score-color); border-radius:50%; }
+.sec-counts { display:flex; flex-wrap:wrap; gap:0.4rem; }
+.sec-count-chip { font-family:var(--font-mono); font-size:0.72rem; border:1px solid; border-radius:var(--r-sm); padding:0.15rem 0.55rem; }
+.sec-count-chip.clean { color:var(--ok); border-color:var(--ok); }
+
+.sec-findings { display:flex; flex-direction:column; gap:0.65rem; }
+.sec-finding { background:var(--sunken); border:1px solid var(--line); border-left-width:3px; border-radius:var(--r-md); padding:0.75rem 0.9rem; display:flex; flex-direction:column; gap:0.3rem; }
+.sec-finding-top { display:flex; gap:0.5rem; align-items:center; }
+.sec-severity { font-size:0.68rem; font-weight:700;  }
+.sec-category { font-size:0.72rem; color:var(--t3); background:var(--raised); padding:0.1rem 0.5rem; border-radius:4px; }
+.sec-message { font-size:0.85rem; color:var(--t1); }
+.sec-suggestion { font-size:0.78rem; color:var(--t3); }
+.sec-file-link { align-self:flex-start; font-family:var(--font-mono); font-size:0.72rem; color:var(--agent); background:var(--raised); border:1px solid var(--line); border-radius:var(--r-sm); padding:0.15rem 0.55rem; margin-top:0.15rem; }
+
+/* ── Code snippet shown per finding — turns "somewhere in this file" into an
+   actual actionable line you can jump to. ── */
+.sec-snippet {
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--t2);
+  background: var(--sunken); border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: 0.4rem 0.6rem; margin: 0.4rem 0; overflow-x: auto; white-space: pre;
+}
+.sec-snippet-line {
+  color: var(--t4); margin-right: 0.6rem; user-select: none;
+}

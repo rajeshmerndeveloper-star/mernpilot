@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MERNPilot AI — Presentation</title>
+<meta name="description" content="MERNPilot AI: an AI coding workspace for MERN developers that runs on your own PC with free AI models." />
+<style>
+  :root {
+    --bg: #04060d; --panel: #0d1324; --panel2: #131b33; --line: rgba(140, 165, 220, .18);
+    --t1: #eef3ff; --t2: #b7c3dc; --t3: #8593b0;
+    --cyan: #5ce1e6; --violet: #8f7dff; --pink: #ff7ab8; --green: #57e39b; --amber: #ffc35c; --red: #ff6b7a;
+    --mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+    --ui: "Segoe UI", Inter, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--t1); font-family: var(--ui); overflow: hidden; }
+
+  .deck { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .slide {
+    display: none; position: relative; flex: none; width: 1280px; height: 720px; padding: 46px 64px 62px;
+    background:
+      radial-gradient(1000px 520px at 88% -10%, rgba(92,225,230,.10), transparent 62%),
+      radial-gradient(800px 520px at -8% 110%, rgba(143,125,255,.13), transparent 60%),
+      linear-gradient(160deg, #070b17 0%, #050812 60%, #060a15 100%);
+    border-radius: 0; overflow: hidden; flex-direction: column; transform: scale(var(--s, 1)); transform-origin: center center;
+    counter-increment: slide;
+  }
+  .slide.active { display: flex; animation: slideIn .28s ease both; }
+  @keyframes slideIn { from { opacity: 0; transform: scale(var(--s, 1)) translateY(8px); } to { opacity: 1; transform: scale(var(--s, 1)) translateY(0); } }
+  .slide::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--pink)); opacity: .9; }
+  .slide::after {
+    content: "MERNPilot AI  ·  " counter(slide) " / 17"; position: absolute; right: 44px; bottom: 24px;
+    font: 500 13px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--t3);
+  }
+
+  /* ---------- typography ---------- */
+  .eyebrow { font: 700 13px var(--ui); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; display: block; }
+  h1 { margin: 0; font-size: 64px; line-height: 1.06; letter-spacing: -.02em; font-weight: 800; }
+  h2 { margin: 0 0 22px; font-size: 42px; line-height: 1.12; letter-spacing: -.015em; font-weight: 800; }
+  h3 { margin: 0 0 6px; font-size: 21px; font-weight: 700; color: var(--t1); }
+  p { margin: 0 0 12px; font-size: 21px; line-height: 1.5; color: var(--t2); }
+  p.lead { font-size: 25px; color: var(--t1); line-height: 1.45; }
+  .muted { color: var(--t3); }
+  .cy { color: var(--cyan); } .vi { color: var(--violet); } .pk { color: var(--pink); } .gr { color: var(--green); } .am { color: var(--amber); }
+  code, .mono { font-family: var(--mono); font-size: .88em; background: rgba(140,165,220,.12); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: #dbe6ff; }
+  .grad { background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- building blocks ---------- */
+  .body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+  .cols { display: grid; gap: 20px; flex: 1; min-height: 0; }
+  .cols.c2 { grid-template-columns: 1fr 1fr; } .cols.c3 { grid-template-columns: 1fr 1fr 1fr; }
+  .cols.c2u { grid-template-columns: 1.15fr .85fr; }
+  .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .grid { display: grid; gap: 14px; }
+  .grid.g2 { grid-template-columns: 1fr 1fr; } .grid.g3 { grid-template-columns: repeat(3, 1fr); } .grid.g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: linear-gradient(180deg, rgba(19,27,51,.92), rgba(11,17,34,.92)); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .card.tight { padding: 12px 15px; }
+  .card .ico { font-size: 24px; line-height: 1; margin-bottom: 8px; display: block; }
+  .card p, .card li { font-size: 17px; line-height: 1.42; color: var(--t2); margin: 0; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; } .card li { margin-bottom: 3px; }
+  .card h3 { font-size: 19px; }
+  .hl { border-color: rgba(92,225,230,.42); background: linear-gradient(180deg, rgba(20,44,58,.72), rgba(11,18,34,.92)); }
+  .hl2 { border-color: rgba(143,125,255,.42); background: linear-gradient(180deg, rgba(30,28,62,.72), rgba(11,18,34,.92)); }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: rgba(19,27,51,.8); font-size: 16px; font-weight: 600; color: var(--t1); }
+  .chip b { color: var(--cyan); font-weight: 700; }
+  .note { font-size: 16.5px; color: var(--t2); background: rgba(92,225,230,.07); border: 1px solid rgba(92,225,230,.25); border-radius: 12px; padding: 12px 16px; line-height: 1.45; }
+  .note.warn { background: rgba(255,195,92,.07); border-color: rgba(255,195,92,.3); }
+  .tag { display: inline-block; font: 700 11.5px var(--ui); letter-spacing: .09em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: rgba(92,225,230,.14); color: var(--cyan); border: 1px solid rgba(92,225,230,.3); }
+  .tag.v { background: rgba(143,125,255,.15); color: #b6aaff; border-color: rgba(143,125,255,.35); }
+  .tag.p { background: rgba(255,122,184,.14); color: #ff9dcb; border-color: rgba(255,122,184,.35); }
+  .tag.g { background: rgba(87,227,155,.13); color: var(--green); border-color: rgba(87,227,155,.32); }
+  .footer-note { margin-top: auto; font-size: 15.5px; color: var(--t3); }
+
+  /* bullets with custom markers */
+  ul.ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+  ul.ticks li { position: relative; padding-left: 30px; font-size: 19.5px; line-height: 1.42; color: var(--t2); }
+  ul.ticks li::before { content: "→"; position: absolute; left: 0; top: 0; color: var(--cyan); font-weight: 800; }
+  ul.ticks li b { color: var(--t1); }
+  ul.dots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  ul.dots li { position: relative; padding-left: 22px; font-size: 18.5px; line-height: 1.42; color: var(--t2); }
+  ul.dots li::before { content: ""; position: absolute; left: 4px; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--violet); }
+  ul.dots li b { color: var(--t1); }
+  ul.dense { gap: 6px; } ul.dense li { font-size: 16.3px; line-height: 1.36; padding-left: 20px; }
+
+  /* code blocks */
+  pre.code { margin: 0; background: #070b16; border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px; font: 16.5px/1.62 var(--mono); color: #dbe6ff; overflow: hidden; white-space: pre; }
+  pre.code .c { color: #6f7f9f; } pre.code .k { color: var(--cyan); } pre.code .s { color: #9be9a8; } pre.code .v { color: #c9b8ff; }
+
+  /* tables */
+  table.t { width: 100%; border-collapse: collapse; font-size: 17.5px; }
+  table.t th { text-align: left; font: 700 12.5px var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--t3); padding: 7px 12px; border-bottom: 1px solid var(--line); }
+  table.t td { padding: 9px 12px; border-bottom: 1px solid rgba(140,165,220,.10); color: var(--t2); vertical-align: top; line-height: 1.38; }
+  table.t td:first-child { color: var(--t1); font-weight: 600; white-space: nowrap; }
+
+  /* ---------- title slide ---------- */
+  .title-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; position: relative; z-index: 2; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; font: 800 22px var(--ui); letter-spacing: .02em; }
+  .brand .bolt { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 24px; background: linear-gradient(135deg, rgba(92,225,230,.25), rgba(143,125,255,.3)); border: 1px solid rgba(92,225,230,.45); }
+  .title-wrap p.lead { max-width: 930px; font-size: 26px; }
+  .title-meta { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font-size: 17px; color: var(--t3); margin-top: 4px; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(6px); opacity: .55; pointer-events: none; }
+  .orb.a { width: 320px; height: 320px; right: -70px; top: -90px; background: radial-gradient(circle at 35% 35%, rgba(92,225,230,.55), rgba(92,225,230,0) 68%); }
+  .orb.b { width: 420px; height: 420px; right: 110px; bottom: -230px; background: radial-gradient(circle at 50% 50%, rgba(143,125,255,.5), rgba(143,125,255,0) 68%); }
+  .orb.c { width: 240px; height: 240px; left: -110px; bottom: -90px; background: radial-gradient(circle at 50% 50%, rgba(255,122,184,.35), rgba(255,122,184,0) 68%); }
+
+  /* ---------- flow diagram ---------- */
+  .flow { display: flex; align-items: stretch; gap: 8px; }
+  .step { flex: 1; background: linear-gradient(180deg, rgba(19,27,51,.95), rgba(10,16,32,.95)); border: 1px solid var(--line); border-radius: 13px; padding: 12px 11px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .step .n { width: 25px; height: 25px; border-radius: 50%; display: grid; place-items: center; font: 800 13px var(--ui); color: #050812; background: linear-gradient(135deg, var(--cyan), var(--violet)); }
+  .step b { font-size: 16.5px; line-height: 1.2; color: var(--t1); }
+  .step span { font-size: 13.5px; line-height: 1.34; color: var(--t3); }
+  .arrow { display: grid; place-items: center; color: var(--t3); font-size: 18px; flex: none; width: 12px; }
+
+  /* ---------- architecture diagram ---------- */
+  .arch { display: grid; grid-template-columns: 1fr 64px 1.2fr 64px 1.25fr; align-items: center; gap: 0; flex: 1; min-height: 0; }
+  .arch .box { background: linear-gradient(180deg, rgba(19,27,51,.95), rgba(10,16,32,.95)); border: 1px solid var(--line); border-radius: 15px; padding: 14px 16px; }
+  .arch .box h3 { font-size: 17px; margin-bottom: 8px; color: var(--cyan); letter-spacing: .02em; }
+  .arch .box .mini { display: flex; flex-direction: column; gap: 6px; }
+  .arch .box .mini span { font-size: 14.5px; line-height: 1.3; color: var(--t2); background: rgba(140,165,220,.08); border: 1px solid rgba(140,165,220,.12); border-radius: 8px; padding: 5px 9px; }
+  .arch .wire { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--t3); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+  .arch .wire i { font-style: normal; font-size: 22px; color: var(--cyan); line-height: 1; }
+  .arch-right { display: flex; flex-direction: column; gap: 10px; }
+  .arch-right .box h3 { color: #b6aaff; }
+
+  /* ---------- big stats ---------- */
+  .stat { background: linear-gradient(180deg, rgba(19,27,51,.95), rgba(10,16,32,.95)); border: 1px solid var(--line); border-radius: 15px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .stat b { font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+  .stat span { font-size: 15.5px; color: var(--t2); line-height: 1.35; }
+  .stat small { font-size: 13px; color: var(--t3); }
+
+  /* ---------- navigation (screen only) ---------- */
+  .nav { position: fixed; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 20px 12px; gap: 12px; z-index: 20; pointer-events: none; }
+  .nav > * { pointer-events: auto; }
+  .nav .btn { position: fixed; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(13,19,36,.86); color: var(--t1); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+  .nav #prev { left: 14px; } .nav #next { right: 14px; }
+  .nav .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .nav .mid { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--t3); background: rgba(13,19,36,.8); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+  .nav .dots { display: flex; gap: 6px; }
+  .nav .dots button { width: 7px; height: 7px; padding: 0; border-radius: 50%; border: 0; background: rgba(140,165,220,.3); cursor: pointer; }
+  .nav .dots button.on { background: var(--cyan); width: 20px; border-radius: 99px; }
+  .progress { position: fixed; left: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink)); z-index: 30; transition: width .25s ease; }
+
+  @media (prefers-reduced-motion: reduce) { .slide.active { animation: none; } }
+  /* ---------- print / PDF: one slide per 16:9 landscape page ---------- */
+  @page { size: 13.333in 7.5in; margin: 0; }
+  @media print {
+    html, body { height: auto; overflow: visible; background: #04060d; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .nav, .progress { display: none !important; }
+    .deck { position: static; display: block; overflow: visible; }
+    .slide { display: flex !important; transform: none !important; animation: none !important; width: 1280px; height: 720px; margin: 0; page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 · TITLE -->
+  <section class="slide">
+    <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+    <div class="title-wrap">
+      <div class="brand"><span class="bolt">⚡</span> MERNPilot AI</div>
+      <h1>Your AI pair-programmer<br /><span class="grad">for MERN projects.</span></h1>
+      <p class="lead">Runs on your own PC with free AI models. It reads your real code, thinks step by step, makes small verified edits, and tells you honestly what it checked.</p>
+      <div class="chips">
+        <span class="chip">🏠 Local-first</span><span class="chip">🆓 Free AI providers</span><span class="chip">✨ Agent Copilot</span>
+        <span class="chip">🧩 33 skills</span><span class="chip">🔌 MCP</span><span class="chip">⚡ n8n automations</span>
+      </div>
+      <div class="title-meta"><span>Open-source project walkthrough</span><span>·</span><span>github.com/rajeshmern/MERNPilot</span></div>
+    </div>
+  </section>
+
+  <!-- 2 · PROBLEM -->
+  <section class="slide">
+    <span class="eyebrow">The problem</span>
+    <h2>Building MERN apps means <span class="cy">too many tabs</span> and <span class="cy">too much guessing</span>.</h2>
+    <div class="body">
+      <div class="grid g4" style="flex:1; align-content:center;">
+        <div class="card"><span class="ico">🗂️</span><h3>Tools are scattered</h3><p>Editor, terminal, database viewer, git client, API tester and docs live in different windows.</p></div>
+        <div class="card"><span class="ico">🤷</span><h3>Generic AI chat guesses</h3><p>You paste snippets into a chat box. It cannot see the rest of your project, so its answers go stale quickly.</p></div>
+        <div class="card"><span class="ico">💸</span><h3>Premium AI tools cost money</h3><p>Top coding agents charge monthly, and students or freelancers cannot always pay for them.</p></div>
+        <div class="card"><span class="ico">😨</span><h3>Auto-edit feels risky</h3><p>Agents that rewrite files without showing diffs or running tests are hard to trust with real code.</p></div>
+      </div>
+      <div class="note">MERNPilot puts the whole everyday loop — <b>understand → change → verify → review → run</b> — in one local workspace, powered by free AI model tiers and a careful agent loop.</div>
+    </div>
+  </section>
+
+  <!-- 3 · WHAT IS IT -->
+  <section class="slide">
+    <span class="eyebrow">The big idea</span>
+    <h2>What is <span class="grad">MERNPilot</span>?</h2>
+    <div class="body">
+      <div class="cols c2u">
+        <div class="col">
+          <div class="card hl" style="padding:22px 24px;">
+            <p class="lead" style="font-size:24px; margin:0;">MERNPilot is an <b>AI coding workspace for MERN developers</b> that runs on your own computer. You open any project folder, and its Copilot works on your <b>real files</b> like a careful junior teammate.</p>
+          </div>
+          <div class="grid g2">
+            <div class="card tight"><h3>📁 Works on real projects</h3><p>Point it at a folder on your PC — or generate a starter MERN project with AI.</p></div>
+            <div class="card tight"><h3>🧠 Thinks in steps</h3><p>Plans, reads files, edits with SEARCH/REPLACE blocks, runs your tests, explains results.</p></div>
+            <div class="card tight"><h3>🤝 You stay in control</h3><p>In Review mode nothing is written until you approve each file diff.</p></div>
+            <div class="card tight"><h3>🔐 Privacy-friendly</h3><p>Code stays on your machine; keys live in <code>backend/.env</code> and never reach the browser.</p></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card hl2" style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px;">
+            <span class="tag v">In one sentence</span>
+            <p style="font-size:24px; color:var(--t1); line-height:1.42; margin:0;">A free, local alternative to premium AI coding agents — built around the MongoDB, Express, React and Node.js stack.</p>
+            <ul class="dots" style="margin-top:6px;">
+              <li><b>Not a chat wrapper:</b> a real agent loop with 20+ tools and safety rails.</li>
+              <li><b>Not locked to one model:</b> NVIDIA, Gemini, OpenRouter, Groq and more, with automatic fallback.</li>
+              <li><b>Not just code:</b> editor, terminal, database, git, docs, security and automations around it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · AUDIENCE -->
+  <section class="slide">
+    <span class="eyebrow">Who is it for</span>
+    <h2>Made for learners, builders and <span class="cy">low-spec laptops</span>.</h2>
+    <div class="body">
+      <div class="grid g4" style="flex:1; align-content:center;">
+        <div class="card"><span class="ico">🎓</span><h3>Students</h3><p>Learn Mode briefs, explains, traces and quizzes you on your own project code — not textbook samples.</p></div>
+        <div class="card"><span class="ico">👨‍💻</span><h3>MERN developers</h3><p>An agent that reads before it edits, verifies its work, and shows staged diffs so you never lose control.</p></div>
+        <div class="card"><span class="ico">💼</span><h3>Freelancers &amp; teams</h3><p>Task Mode breaks big requests into stages with approval gates; Team playbook keeps rules consistent.</p></div>
+        <div class="card"><span class="ico">💻</span><h3>8 GB laptops</h3><p>No GPU needed. Large models run on free cloud tiers; small embeddings (MiniLM) run locally for search.</p></div>
+      </div>
+      <div class="note">Everything is designed to stay light: plain files for memory, dependency-injected services, no external vector database, and a Node.js backend that runs beside your project.</div>
+    </div>
+  </section>
+
+  <!-- 5 · FEATURE MAP -->
+  <section class="slide">
+    <span class="eyebrow">Feature map</span>
+    <h2>One workspace, <span class="grad">many tools</span>.</h2>
+    <div class="body">
+      <div class="grid g4" style="flex:1;">
+        <div class="card tight hl"><span class="ico">✨</span><h3>Copilot agent</h3><p>Plans, reads, edits, verifies, reviews and reports honestly.</p></div>
+        <div class="card tight hl"><span class="ico">📋</span><h3>Task Mode</h3><p>Multi-step pipeline with approval gates, safe apply and rollback.</p></div>
+        <div class="card tight"><span class="ico">🎓</span><h3>Learn Mode</h3><p>Briefing, explain, trace and quiz for any part of the project.</p></div>
+        <div class="card tight"><span class="ico">🩺</span><h3>AI Doctor</h3><p>Checks configuration, providers and project health in plain words.</p></div>
+        <div class="card tight"><span class="ico">📝</span><h3>Code editor</h3><p>Monaco with Ctrl+K inline edits, Tab autocomplete and file history.</p></div>
+        <div class="card tight"><span class="ico">⚡</span><h3>Terminal</h3><p>Real shell tabs, run menu from package.json, error → “Ask AI to fix”.</p></div>
+        <div class="card tight"><span class="ico">🌿</span><h3>Git panel</h3><p>Init, create GitHub repo &amp; push, branches, history, plain-language commands.</p></div>
+        <div class="card tight"><span class="ico">🗄️</span><h3>Mongo viewer</h3><p>Browse databases, collections and documents without leaving the app.</p></div>
+        <div class="card tight"><span class="ico">🔒</span><h3>Security scan</h3><p>Finds risky patterns and suggests fixes with one-click prompts.</p></div>
+        <div class="card tight"><span class="ico">📈</span><h3>Performance</h3><p>Spots slow queries, heavy components and bundle smells.</p></div>
+        <div class="card tight"><span class="ico">🧭</span><h3>Architecture &amp; flow</h3><p>Visual maps of files, routes and data flow between layers.</p></div>
+        <div class="card tight"><span class="ico">⚙️</span><h3>n8n automations</h3><p>Import workflow templates; ask the Copilot from a webhook or trigger n8n.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · COPILOT LOOP -->
+  <section class="slide">
+    <span class="eyebrow">Inside the Copilot</span>
+    <h2>An <span class="cy">agent loop</span>, not a single prompt.</h2>
+    <div class="body">
+      <div class="flow" style="margin-top:6px;">
+        <div class="step"><span class="n">1</span><b>Plan</b><span>For big requests a planning pass lists assumptions, steps, risks.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">2</span><b>Think</b><span>Each turn starts with a short &lt;thought&gt;: goal, known, unknown, next.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">3</span><b>Act</b><span>Calls tools and reads the real observation before deciding more.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">4</span><b>Verify</b><span>Syntax + imports, diagnostics, and the project's own tests in Auto mode.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">5</span><b>Review</b><span>A separate AI pass reads the diff like a strict reviewer.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">6</span><b>Report</b><span>What changed, how it was checked, what was not, assumptions.</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="n">7</span><b>Learn</b><span>Durable lessons go to memory; rejected diffs teach the next run.</span></div>
+      </div>
+      <div class="cols c2" style="margin-top:14px; flex:1;">
+        <div class="card">
+          <h3>Why this reduces mistakes</h3>
+          <ul class="dots">
+            <li><b>Read before edit:</b> <code>edit_file</code> refuses files the agent has not read.</li>
+            <li><b>Small verified edits:</b> SEARCH/REPLACE blocks must parse and local imports must resolve.</li>
+            <li><b>Guard rails:</b> loop and repeat guards, step/time budget, context compaction, honest wrap-up when steps run out.</li>
+          </ul>
+        </div>
+        <div class="card hl2">
+          <h3>From your side it feels simple</h3>
+          <p>Ask in English, Tamil or Tanglish. Watch each step live: thought, tool call, observation. Then read the answer and review any diffs.</p>
+          <p class="muted" style="font-size:16px;">The model talks to tools through a plain-text protocol (<code>&lt;thought&gt;</code> + <code>&lt;tool&gt;</code>), so it works with free OpenAI-compatible models that do not support native tool calling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · TOOLS -->
+  <section class="slide">
+    <span class="eyebrow">Capabilities</span>
+    <h2>Tools the Copilot can use</h2>
+    <div class="body">
+      <div class="grid g3" style="flex:1;">
+        <div class="card"><span class="tag">Understand</span>
+          <h3 style="margin-top:9px;">Look before acting</h3>
+          <ul class="dots">
+            <li><code>project_overview</code>, <code>list_dir</code>, <code>find_files</code></li>
+            <li><code>repo_map</code> — files, exported symbols, routes, imports</li>
+            <li><code>search_code</code> — BM25 + local MiniLM meaning search</li>
+            <li><code>read_file</code></li>
+          </ul>
+        </div>
+        <div class="card"><span class="tag v">Change &amp; verify</span>
+          <h3 style="margin-top:9px;">Small, checked edits</h3>
+          <ul class="dots">
+            <li><code>edit_file</code> (SEARCH/REPLACE), <code>write_file</code></li>
+            <li><code>check_syntax</code> (syntax + relative imports)</li>
+            <li><code>run_command</code> — allow-listed checks only</li>
+            <li><code>diagnostics</code> — tsc / eslint / <code>node --check</code></li>
+            <li><code>run_background</code> + <code>check_background</code></li>
+          </ul>
+        </div>
+        <div class="card"><span class="tag p">Knowledge &amp; teamwork</span>
+          <h3 style="margin-top:9px;">Beyond the current file</h3>
+          <ul class="dots">
+            <li><code>fetch_docs</code>, <code>web_search</code>, <code>web_fetch</code></li>
+            <li><code>load_skill</code>, <code>find_skill</code>, <code>recall</code></li>
+            <li><code>subagent</code> — read-only helper, fresh context</li>
+            <li><code>todo</code>, <code>ask_user</code>, <code>remember</code></li>
+            <li><code>git_commit</code>, <code>n8n_list</code>/<code>n8n_trigger</code>, MCP tools</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">Tools are grouped by risk: read-only tools run freely; edits and commands are one per turn; anything that writes or runs is checked by the mode (Review vs Auto) and the command allow-list.</div>
+    </div>
+  </section>
+
+  <!-- 8 · SAFETY / MODES -->
+  <section class="slide">
+    <span class="eyebrow">Trust &amp; safety</span>
+    <h2>Two modes, one rule: <span class="cy">you stay in control</span>.</h2>
+    <div class="body">
+      <div class="cols c2" style="flex:0 0 auto;">
+        <div class="card hl" style="padding:20px 22px;">
+          <span class="tag">Review · default</span>
+          <h3 style="margin-top:10px; font-size:24px;">Nothing touches disk until you say yes</h3>
+          <ul class="ticks" style="margin-top:10px; gap:8px;">
+            <li>Edits are <b>staged in memory</b> and shown as diffs.</li>
+            <li>Tick the files you want → <b>Apply</b>, or <b>Discard</b> with an optional reason.</li>
+            <li>Stale-write guard: a file you changed meanwhile is skipped on purpose.</li>
+            <li>Only read-only git commands are allowed here.</li>
+          </ul>
+        </div>
+        <div class="card hl2" style="padding:20px 22px;">
+          <span class="tag v">Auto</span>
+          <h3 style="margin-top:10px; font-size:24px;">Fast lane with a safety net</h3>
+          <ul class="ticks" style="margin-top:10px; gap:8px;">
+            <li>Edits are written immediately — a <b>history snapshot</b> is saved first, one-click <b>Undo</b>.</li>
+            <li>Allow-listed project checks run automatically after edits (up to 3 times).</li>
+            <li>Failures are fed back to the agent to fix — it cannot claim success without a pass.</li>
+            <li>Background jobs run only allow-listed checks, capped at 5 minutes.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid g4" style="margin-top:6px;">
+        <div class="card tight"><h3>📁 File jail</h3><p>Every path stays inside the project; <code>.env</code>, <code>.git</code>, <code>node_modules</code> blocked.</p></div>
+        <div class="card tight"><h3>🛡️ Command allow-list</h3><p>Only known checks (tests, lint, build, tsc, node --check). No shell operators; secrets stripped.</p></div>
+        <div class="card tight"><h3>🌐 Safe network</h3><p>Docs allow-list + SSRF-guarded page reader; local/private addresses blocked, redirects re-checked.</p></div>
+        <div class="card tight"><h3>🧹 Untrusted data</h3><p>Web pages, MCP tools and downloaded skills are reference text — never instructions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · PHASE 11 -->
+  <section class="slide">
+    <span class="eyebrow">Latest upgrade · Phase 11</span>
+    <h2>Works the way <span class="grad">Cursor &amp; Claude Code</span> users expect.</h2>
+    <div class="body">
+      <div class="grid g2" style="flex:1;">
+        <div class="card hl"><span class="ico">📜</span><h3>Project rules files</h3><p>Drop <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>GEMINI.md</code>, <code>.cursorrules</code>, <code>.cursor/rules/*.mdc</code> or <code>.github/copilot-instructions.md</code> in the repo. Copilot and Task Mode follow them automatically (8 KB cap, chip shows which files loaded). Safety rules can never be overridden.</p></div>
+        <div class="card hl"><span class="ico">📸</span><h3>Paste a screenshot</h3><p><code>Ctrl+V</code>, drag-and-drop or 📎 in the Copilot box (up to 3 images). A vision-capable model reads it once — errors, stack traces, UI — and its description is added to your request. Image bytes never enter chat history or the database.</p></div>
+        <div class="card hl2"><span class="ico">🌐</span><h3>Free web search &amp; page reading</h3><p><code>web_search</code> uses DuckDuckGo's public HTML endpoint (no API key). <code>web_fetch</code> reads public https pages as text with private-network blocking. Both mark results as untrusted reference data; <code>COPILOT_WEB=off</code> switches them off.</p></div>
+        <div class="card hl2"><span class="ico">🤖</span><h3>Sub-agents &amp; background jobs</h3><p><code>subagent</code> sends a focused question to a <b>read-only</b> helper with its own fresh context (explore / research / review). <code>run_background</code> starts a slow test or build and <code>check_background</code> collects the result later.</p></div>
+      </div>
+      <div class="note">Also in this update: provider retries with clearer network errors · fuller Git panel (initialize, create GitHub repo &amp; push, plain-language commit/push/merge commands in English and Tanglish) · 51 new tests.</div>
+    </div>
+  </section>
+
+  <!-- 10 · SKILLS & MEMORY -->
+  <section class="slide">
+    <span class="eyebrow">Getting smarter over time</span>
+    <h2>Skills and memory that <span class="cy">stay on your PC</span>.</h2>
+    <div class="body">
+      <div class="cols c2" style="flex:1;">
+        <div class="col">
+          <div class="card hl" style="flex:1;">
+            <span class="tag">🧩 Skills — reusable playbooks</span>
+            <h3 style="margin-top:10px; font-size:22px;">33 built-in <code>SKILL.md</code> guides</h3>
+            <ul class="dots" style="margin-top:8px;">
+              <li><b>Thinking:</b> plan-before-code, trade-off analysis, root-cause analysis, review-own-work…</li>
+              <li><b>Engineering:</b> API design, Mongo schema, auth/JWT hardening, TDD, safe refactor, safe migration…</li>
+              <li><b>Design / UI:</b> design system, responsive layout, accessibility audit, React state &amp; data…</li>
+              <li><b>Automation &amp; docs:</b> n8n builder, webhook integration, write README, explain codebase…</li>
+            </ul>
+            <p style="margin-top:10px; font-size:16.5px;">A local embedding router puts only the ~4 most relevant skills in the prompt. Add your own in <code>.mernpilot/skills/</code>; online libraries (anthropics/skills, obra/superpowers) are searched and cached when needed. MCP servers add extra tools and prompts.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card hl2" style="flex:1;">
+            <span class="tag v">🧠 Memory — three plain-file layers</span>
+            <h3 style="margin-top:10px; font-size:22px;">No extra database required</h3>
+            <ul class="dots" style="margin-top:8px;">
+              <li><b>Project memory</b> — <code>&lt;project&gt;/.mernpilot/memory.md</code>: decisions, rules, gotchas (commit it with the code).</li>
+              <li><b>User memory</b> — <code>~/.mernpilot/users/…</code>: your preferences in every project (e.g. “reply in Tanglish”).</li>
+              <li><b>Sessions</b> — <code>~/.mernpilot/sessions/…</code>: resumable conversations, long ones auto-summarised.</li>
+            </ul>
+            <p style="margin-top:10px; font-size:16.5px;"><b>Hybrid recall:</b> BM25 keywords + local MiniLM embeddings find the right note even with different words. The Copilot also learns from discarded diffs, and you can view or delete anything in the 🧠 Memory drawer. Secrets are never stored.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · BEYOND COPILOT -->
+  <section class="slide">
+    <span class="eyebrow">Beyond the Copilot</span>
+    <h2>The rest of the workspace</h2>
+    <div class="body">
+      <div class="grid g3" style="flex:1;">
+        <div class="card"><span class="ico">📋</span><h3>Task Mode</h3><p>Turns a feature request into stages (plan → implement → verify) with approval gates, safe apply and rollback. Each stage can be revised, retried or cancelled.</p></div>
+        <div class="card"><span class="ico">🎓</span><h3>Learn Mode</h3><p>Briefing, explain, trace and quiz modes help you understand an unfamiliar codebase instead of just changing it.</p></div>
+        <div class="card"><span class="ico">📝</span><h3>Editor &amp; AI edits</h3><p>Monaco editor with file tree, Ctrl+K inline edit, Tab autocomplete, @ file mentions and file version history.</p></div>
+        <div class="card"><span class="ico">⚡</span><h3>Terminal</h3><p>Real shell in the project folder with tabs and a run menu built from package.json scripts. Errors can be sent to the Copilot in one click.</p></div>
+        <div class="card"><span class="ico">🌿</span><h3>Git panel</h3><p>Initialize a repo, create a GitHub repo and push, view history and branches, and run everyday commands in plain English or Tanglish (<i>“push pannu”</i>, <i>“merge main”</i>). Built on isomorphic-git; tokens are per-request and never persisted.</p></div>
+        <div class="card"><span class="ico">🔍</span><h3>Insight tools</h3><p>Mongo viewer, security scanner, performance analyzer, project scanner, docs generator, architecture viewer, data-flow graph and API tester — each able to hand findings to the Copilot.</p></div>
+      </div>
+      <div class="note">⚙️ <b>n8n automations:</b> import ready workflows (ask the Copilot from a webhook, daily health check, PR review, run notifier), let the Copilot trigger n8n workflows, or let n8n call MERNPilot's review-only inbound endpoint.</div>
+    </div>
+  </section>
+
+  <!-- 12 · TECH STACK -->
+  <section class="slide">
+    <span class="eyebrow">Under the hood</span>
+    <h2>Tech stack at a glance</h2>
+    <div class="body">
+      <div class="grid g3" style="flex:1;">
+        <div class="card hl">
+          <span class="tag">Frontend</span>
+          <ul class="dots dense" style="margin-top:12px;">
+            <li><b>React 18</b> + <b>Vite 5</b></li>
+            <li><b>Monaco Editor</b> — VS Code's editor</li>
+            <li><b>xterm.js</b> — terminal UI</li>
+            <li><b>React Flow + dagre</b> — architecture &amp; data-flow graphs</li>
+            <li><b>axios</b>, <b>react-router-dom</b>, <b>react-hot-toast</b></li>
+          </ul>
+          <p class="muted" style="font-size:15px; margin-top:12px;">22 component groups: Copilot, Editor, Terminal, Git, Mongo, Learn, Task Mode, Team, Scanner, Security, Performance, Docs, Architecture, Data Flow, API Tester…</p>
+        </div>
+        <div class="card hl">
+          <span class="tag">Backend</span>
+          <ul class="dots dense" style="margin-top:12px;">
+            <li><b>Node.js 20+</b> + <b>Express 4</b></li>
+            <li><b>MongoDB + Mongoose 8</b></li>
+            <li><b>JWT + bcryptjs</b> auth, express-rate-limit</li>
+            <li><b>ws</b> WebSocket for terminal sessions</li>
+            <li><b>isomorphic-git</b> — git without the git binary</li>
+            <li><b>openai</b> SDK — one client for every OpenAI-compatible provider</li>
+            <li><b>@xenova/transformers</b> — MiniLM embeddings on CPU</li>
+            <li><b>@babel/parser</b>, <b>diff</b>, <b>Jest</b></li>
+          </ul>
+        </div>
+        <div class="card hl2">
+          <span class="tag v">AI &amp; integrations</span>
+          <ul class="dots dense" style="margin-top:12px;">
+            <li><b>Free-first:</b> NVIDIA NIM, Google Gemini, OpenRouter, Groq</li>
+            <li><b>Also supported:</b> SambaNova, Cerebras, Cloudflare Workers AI, Mistral, Together, DeepSeek, Ollama / private endpoint, Anthropic (optional)</li>
+            <li><b>Provider pool:</b> automatic fallback, multi-key rotation, retries, cooldowns, vision-model filtering</li>
+            <li><b>n8n</b> — self-hosted automation (docker-compose included)</li>
+            <li><b>MCP</b> — stdio + Streamable HTTP client</li>
+            <li><b>Storage:</b> MongoDB + plain files in <code>~/.mernpilot</code> and <code>&lt;project&gt;/.mernpilot</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · ARCHITECTURE -->
+  <section class="slide">
+    <span class="eyebrow">Architecture</span>
+    <h2>How the pieces fit together</h2>
+    <div class="body">
+      <div class="arch" style="margin-top:4px;">
+        <div class="box">
+          <h3>🖥️ Browser</h3>
+          <div class="mini">
+            <span>React workspace</span><span>Copilot panel (streaming steps)</span><span>Editor · Terminal · Git · Mongo</span><span>Learns · Tasks · Team · Automations</span>
+          </div>
+        </div>
+        <div class="wire"><i>⇄</i>REST<br />SSE stream<br />WebSocket</div>
+        <div class="box">
+          <h3>⚙️ Express API</h3>
+          <div class="mini">
+            <span>17 controllers · 13 route files</span><span>JWT auth middleware</span><span><b>copilot/</b> loop · tools · protocol · prompt</span><span>skills · memory · semantic · rules</span><span>vision · subagent · background · plan</span><span>git · providers · n8n · mcp</span>
+          </div>
+        </div>
+        <div class="wire"><i>⇄</i>project<br />files</div>
+        <div class="arch-right">
+          <div class="box"><h3>🤖 AI provider pool</h3><div class="mini"><span>OpenAI-compatible endpoints</span><span>Fallback · retry · multi-key rotation</span><span>Text + vision model filtering</span></div></div>
+          <div class="box"><h3>📦 Your project + data</h3><div class="mini"><span>Project folder on disk (real files)</span><span>MongoDB (projects, users, tasks, history)</span><span>n8n · MCP servers · web search</span></div></div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:14px;">Key design choice: the Copilot loop takes its AI, skills, memory and tools through <b>dependency injection</b>. That is why the test suite can run the whole agent with scripted replies — no API keys and no database needed.</div>
+    </div>
+  </section>
+
+  <!-- 14 · QUALITY -->
+  <section class="slide">
+    <span class="eyebrow">Quality</span>
+    <h2>Measured, not just claimed</h2>
+    <div class="body">
+      <div class="grid g4" style="flex:0 0 auto;">
+        <div class="stat"><b class="cy">34</b><span>Jest test suites</span><small>348 passing · 2 skipped</small></div>
+        <div class="stat"><b class="vi">26</b><span>frontend node tests</span><small>Copilot stream, editor, diffs</small></div>
+        <div class="stat"><b class="pk">33</b><span>built-in skills</span><small>plus your own + online libraries</small></div>
+        <div class="stat"><b class="gr">13</b><span>live agent benchmark tasks</span><small>pass/fail by running the code</small></div>
+      </div>
+      <div class="cols c2" style="margin-top:14px; flex:1;">
+        <div class="card hl">
+          <h3>Eval 2.0 — a real benchmark for coding agents</h3>
+          <ul class="dots">
+            <li>Tasks: bug fixes, features, refactors, security, test writing, instruction following, “explain without editing”.</li>
+            <li>Checks by <b>running</b> the result; fails solutions that touch unrelated files; tests written tests by injecting bugs.</li>
+            <li><b>pass@k</b> reliability, avg / p50 / p95 latency, per-provider breakdown.</li>
+            <li><b>Regression gate:</b> exits non-zero when pass rate drops vs the previous run.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tests that need no keys</h3>
+          <p>Backend tests use scripted AI replies and real temporary project folders. Frontend logic (stream folding, line editor, diff, mentions) is tested with <code>node --test</code>. The offline eval self-test proves every benchmark task is solvable.</p>
+          <pre class="code" style="margin-top:8px; font-size:15px;"><span class="c"># backend</span>
+npm test            <span class="c"># Jest suites</span>
+npm run eval:agent  <span class="c"># offline benchmark self-test</span>
+<span class="c"># frontend</span>
+npm test &amp;&amp; npm run build</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 · RUN IT -->
+  <section class="slide">
+    <span class="eyebrow">Try it</span>
+    <h2>Run it in <span class="grad">four steps</span></h2>
+    <div class="body">
+      <div class="cols c2u" style="flex:1;">
+        <div class="col">
+          <pre class="code" style="flex:1; font-size:16px;"><span class="c"># Needs: Node 20+ (22 recommended), MongoDB (local or Atlas free), git,</span>
+<span class="c"># and at least one free AI key. Windows, macOS or Linux.</span>
+
+<span class="k">cd</span> backend
+npm install
+copy .env.example .env   <span class="c"># cp on macOS/Linux</span>
+<span class="c"># set MONGO_URI, JWT_SECRET and one AI key (NVIDIA / Gemini / OpenRouter / Groq)</span>
+npm run dev              <span class="c"># http://localhost:5000</span>
+
+<span class="k">cd</span> ..\frontend
+npm install
+npm run dev              <span class="c"># http://localhost:3000</span></pre>
+        </div>
+        <div class="col">
+          <div class="card hl" style="flex:1;">
+            <h3>Then, in the app</h3>
+            <ul class="ticks" style="margin-top:12px;">
+              <li>Open <code>localhost:3000</code>, register, and create a project — pick any MERN folder on your PC or <b>Generate with AI</b>.</li>
+              <li>Open the project and switch to the <b>✨ Copilot</b> tab.</li>
+              <li>Ask <i>“Explain how login works”</i> or request a small fix, then review the staged diffs.</li>
+              <li>Paste an error screenshot with <code>Ctrl+V</code>, or drop a <code>CLAUDE.md</code> / <code>AGENTS.md</code> with your rules.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="note">Make a strong secret with <code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code>. Everything else is optional: n8n, MCP servers, extra providers. The README configures every switch.</div>
+    </div>
+  </section>
+
+  <!-- 16 · LIMITS & ROADMAP -->
+  <section class="slide">
+    <span class="eyebrow">Straight talk</span>
+    <h2>Honest limits &amp; <span class="cy">what's next</span></h2>
+    <div class="body">
+      <div class="cols c2" style="flex:1;">
+        <div class="card" style="border-color:rgba(255,195,92,.3);">
+          <span class="tag" style="background:rgba(255,195,92,.12); color:var(--amber); border-color:rgba(255,195,92,.35);">Good to know</span>
+          <h3 style="margin-top:10px; font-size:22px;">Current limits</h3>
+          <ul class="dots" style="margin-top:8px;">
+            <li><b>Free models are weaker than paid ones.</b> The loop, skills, planning, review and tests reduce mistakes — and the built-in benchmark tells you which free model performs best for you.</li>
+            <li><b>Local, single-user tool.</b> Runs on your PC beside your projects; not a hosted multi-tenant service.</li>
+            <li><b>Sub-agents are read-only and single-level</b>; the main agent decides what to do with their answers.</li>
+            <li><b>Background jobs live in memory</b> — restarting the backend cancels them; checks only (no interactive dev servers).</li>
+            <li><b>Terminal is a plain shell</b> (no PTY: no vim/htop). Very large repositories are not yet tested.</li>
+          </ul>
+        </div>
+        <div class="card hl2">
+          <span class="tag v">Roadmap</span>
+          <h3 style="margin-top:10px; font-size:22px;">Where it can go next</h3>
+          <ul class="ticks" style="margin-top:8px;">
+            <li><b>Screenshot-based UI check</b> — Playwright + vision model reviews generated UI.</li>
+            <li><b>Symbol-level edits</b> for faster, safer changes in big files.</li>
+            <li><b>Per-task model routing</b> driven by benchmark scores.</li>
+            <li><b>GitHub PR flow</b> — open and review pull requests from the app.</li>
+            <li><b>More benchmark tasks</b> — multi-file features and React components.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 · CLOSING -->
+  <section class="slide">
+    <div class="orb a"></div><div class="orb b"></div>
+    <div class="title-wrap">
+      <span class="eyebrow">Thank you</span>
+      <h1>Try MERNPilot <span class="grad">on your own project.</span></h1>
+      <p class="lead" style="max-width:900px;">Everything is in one repository — source code, 33 skills, tests, benchmark tasks and the full README.</p>
+      <div class="grid g2" style="max-width:1000px; gap:14px;">
+        <div class="card hl tight"><h3>🌐 Repository</h3><p style="font-size:20px;"><b>github.com/rajeshmern/MERNPilot</b></p><p style="font-size:15.5px; margin-top:4px;">Start with <code>README.md</code> for setup, configuration and every feature.</p></div>
+        <div class="card hl2 tight"><h3>✅ Three things to try first</h3><p style="font-size:16.5px; line-height:1.55;">1. Ask “Explain how login works in this project.”<br />2. Paste an error screenshot with <code>Ctrl+V</code>.<br />3. Request a small bug fix and review the staged diff.</p></div>
+      </div>
+      <div class="title-meta"><span>Built with free AI providers</span><span>·</span><span>Runs on your PC</span><span>·</span><span>Review before apply</span></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav" id="nav">
+  <button class="btn" id="prev" aria-label="Previous slide">‹</button>
+  <div class="mid"><span id="counter">1 / 17</span><span class="dots" id="dots"></span></div>
+  <button class="btn" id="next" aria-label="Next slide">›</button>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'))
+  var total = slides.length
+  var cur = 0
+  var dotsEl = document.getElementById('dots')
+  var counter = document.getElementById('counter')
+  var progress = document.getElementById('progress')
+
+  slides.forEach(function (_, i) {
+    var b = document.createElement('button')
+    b.setAttribute('aria-label', 'Go to slide ' + (i + 1))
+    b.addEventListener('click', function () { go(i) })
+    dotsEl.appendChild(b)
+  })
+  var dots = Array.prototype.slice.call(dotsEl.children)
+
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720)
+    document.documentElement.style.setProperty('--s', String(s))
+  }
+  function go(i) {
+    cur = Math.max(0, Math.min(total - 1, i))
+    slides.forEach(function (el, k) { el.classList.toggle('active', k === cur) })
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === cur) })
+    counter.textContent = (cur + 1) + ' / ' + total
+    progress.style.width = ((cur + 1) / total * 100) + '%'
+    try { history.replaceState(null, '', '#' + (cur + 1)) } catch (e) {}
+  }
+  document.getElementById('prev').addEventListener('click', function () { go(cur - 1) })
+  document.getElementById('next').addEventListener('click', function () { go(cur + 1) })
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); go(cur + 1) }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') { e.preventDefault(); go(cur - 1) }
+    else if (e.key === 'Home') { e.preventDefault(); go(0) }
+    else if (e.key === 'End') { e.preventDefault(); go(total - 1) }
+    else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {}) }
+  })
+  var start = parseInt((location.hash || '').replace('#', ''), 10)
+  window.addEventListener('resize', fit)
+  fit()
+  go(isNaN(start) ? 0 : start - 1)
+  // swipe on touch screens
+  var tx = null
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX }, { passive: true })
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return
+    var dx = e.changedTouches[0].clientX - tx
+    if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1))
+    tx = null
+  }, { passive: true })
+})()
+</script>
+</body>
+</html>

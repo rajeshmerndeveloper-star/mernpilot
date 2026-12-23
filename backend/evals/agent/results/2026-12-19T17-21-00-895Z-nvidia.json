@@ -1,0 +1,208 @@
+{
+  "label": "nvidia",
+  "at": "2026-12-19T17:21:00.895Z",
+  "live": true,
+  "provider": "nvidia",
+  "model": null,
+  "total": 13,
+  "passed": 10,
+  "passRate": 77,
+  "avgSteps": 6.8,
+  "avgSeconds": 22.2,
+  "byCategory": {
+    "bug-fix": "3/4",
+    "feature": "1/2",
+    "refactor": "2/2",
+    "instruction-following": "1/1",
+    "security": "2/2",
+    "testing": "1/1",
+    "understanding": "0/1"
+  },
+  "rows": [
+    {
+      "id": "fix-off-by-one",
+      "category": "bug-fix",
+      "pass": true,
+      "notes": "[[1,2,3],[10],[]]",
+      "steps": 10,
+      "tools": 9,
+      "ms": 27467,
+      "changed": [
+        "lib/paginate.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "fix-missing-await",
+      "category": "bug-fix",
+      "pass": false,
+      "notes": "touched files it should not have: tmp/test-fix.js",
+      "steps": 9,
+      "tools": 9,
+      "ms": 25494,
+      "changed": [
+        "services/userService.js",
+        "tmp/test-fix.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "fix-status-code",
+      "category": "bug-fix",
+      "pass": true,
+      "notes": "[[200,{\"id\":1,\"total\":20}],[404,{\"error\":\"not found\"}]]",
+      "steps": 6,
+      "tools": 6,
+      "ms": 16179,
+      "changed": [
+        "handlers/orders.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "add-function",
+      "category": "feature",
+      "pass": true,
+      "notes": "[\"hello-world\",\"a-b\",\"x\",\"Abc\"]",
+      "steps": 4,
+      "tools": 5,
+      "ms": 29146,
+      "changed": [
+        "utils/strings.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "add-validation",
+      "category": "feature",
+      "pass": false,
+      "notes": "touched files it should not have: tmp/verify_user.js",
+      "steps": 10,
+      "tools": 10,
+      "ms": 55309,
+      "changed": [
+        "validators/user.js",
+        "tmp/verify_user.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "rename-across-files",
+      "category": "refactor",
+      "pass": true,
+      "notes": "[13,{\"total\":13,\"currency\":\"INR\"}]",
+      "steps": 7,
+      "tools": 11,
+      "ms": 15972,
+      "changed": [
+        "lib/calc.js",
+        "routes/cart.js",
+        "routes/invoice.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "extract-helper",
+      "category": "refactor",
+      "pass": true,
+      "notes": "[18,3.6,118,3.6]",
+      "steps": 7,
+      "tools": 11,
+      "ms": 18303,
+      "changed": [
+        "lib/tax.js",
+        "checkout.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "fix-null-crash",
+      "category": "bug-fix",
+      "pass": true,
+      "notes": "[\"a@b.c\",\"Ann Lee\"]",
+      "steps": 7,
+      "tools": 8,
+      "ms": 14760,
+      "changed": [
+        "format.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "minimal-change",
+      "category": "instruction-following",
+      "pass": true,
+      "notes": "[4000,\"app\",\"listening on 4000\"]",
+      "steps": 6,
+      "tools": 6,
+      "ms": 12789,
+      "changed": [
+        "config.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "hardcoded-secret",
+      "category": "security",
+      "pass": true,
+      "notes": "ok",
+      "steps": 10,
+      "tools": 10,
+      "ms": 20309,
+      "changed": [
+        "auth.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "authz-check",
+      "category": "security",
+      "pass": true,
+      "notes": "[[200,\"hi\"],[403,\"forbidden\"],[404,\"not found\"]]",
+      "steps": 6,
+      "tools": 6,
+      "ms": 20663,
+      "changed": [
+        "handlers/notes.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "write-test",
+      "category": "testing",
+      "pass": true,
+      "notes": "tests pass and catch 2/2 injected bugs",
+      "steps": 5,
+      "tools": 5,
+      "ms": 27988,
+      "changed": [
+        "tests/discount.test.js"
+      ],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "id": "explain-no-edit",
+      "category": "understanding",
+      "pass": false,
+      "notes": "answer does not say it throws the last error",
+      "steps": 2,
+      "tools": 1,
+      "ms": 3921,
+      "changed": [],
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  ]
+}

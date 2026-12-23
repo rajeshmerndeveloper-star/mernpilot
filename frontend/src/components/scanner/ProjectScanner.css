@@ -1,0 +1,93 @@
+.scanner-panel { display:flex; flex-direction:column; gap:20px; padding:20px; overflow-y:auto; height:100%; }
+
+.scanner-header {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+}
+.scanner-title { display:flex; align-items:center; gap:12px; }
+.scanner-icon {
+  width:40px; height:40px; border-radius:10px;
+  background:var(--accent);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; flex-shrink:0;
+}
+.scanner-title h2 { font-family:var(--font-head); font-size:1.2rem; font-weight:700; color:var(--t1); }
+.scanner-title p  { font-size:0.82rem; color:var(--t3); margin-top:2px; }
+
+.btn-scan {
+  display:flex; align-items:center; gap:8px;
+  background:var(--accent);
+  color:white; padding:10px 20px; border-radius:var(--r-md);
+  font-size:0.88rem; font-weight:600;
+  transition:opacity 0.15s,transform 0.1s;
+}
+.btn-scan:hover:not(:disabled) { opacity:0.85; transform:translateY(-1px); }
+.btn-scan:disabled { opacity:0.6; cursor:not-allowed; }
+.btn-scan.scanning { background:var(--raised); border:1px solid var(--line); color:var(--t2); }
+.btn-loader {
+  width:14px; height:14px;
+  border:2px solid color-mix(in srgb, var(--t1) 30%, transparent); border-top-color:white;
+  border-radius:50%; animation:spin 0.65s linear infinite; display:inline-block;
+}
+.btn-scan.scanning .btn-loader { border-color:color-mix(in srgb, var(--accent) 30%, transparent); border-top-color:var(--accent); }
+
+.scan-progress { display:flex; flex-direction:column; gap:8px; }
+.scan-progress-bar {
+  height:3px; background:var(--line); border-radius:2px; overflow:hidden;
+}
+.scan-progress-fill {
+  height:100%; width:60%;
+  background:var(--accent);
+  border-radius:2px;
+  animation:scanFill 1.5s ease-in-out infinite alternate;
+}
+@keyframes scanFill { from{width:20%} to{width:90%} }
+.scan-progress p { font-size:0.8rem; color:var(--t3); font-family:var(--font-mono); }
+
+.scan-stats {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px;
+}
+.stat-card {
+  background:var(--raised); border:1px solid var(--line);
+  border-radius:var(--r-lg); padding:16px;
+  display:flex; align-items:center; gap:12px;
+  transition:border-color 0.2s;
+}
+.stat-card:hover { border-color:var(--line-strong); }
+.stat-icon {
+  width:38px; height:38px; border-radius:9px;
+  display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+}
+.stat-value { font-family:var(--font-head); font-size:1.4rem; font-weight:700; line-height:1; }
+.stat-label { font-size:0.75rem; color:var(--t3); margin-top:3px; }
+
+.ai-summary-box {
+  background:var(--raised); border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius:var(--r-lg); padding:16px;
+}
+.ai-summary-header {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
+}
+.ai-badge {
+  font-size:0.75rem; font-weight:600; color:var(--accent);
+  background:color-mix(in srgb, var(--accent) 12%, transparent); border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  padding:3px 10px; border-radius:20px;
+}
+.scan-time { font-size:0.72rem; color:var(--t4); font-family:var(--font-mono); }
+.ai-summary-text { font-size:0.88rem; color:var(--t2); line-height:1.7; white-space:pre-wrap; }
+
+.graph-preview { background:var(--raised); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px; }
+.graph-preview-title { font-size:0.78rem; font-weight:600; color:var(--t3);   margin-bottom:10px; }
+.file-type-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.type-chip {
+  display:flex; align-items:center; gap:5px;
+  padding:5px 12px; border-radius:20px; border:1px solid;
+  font-size:0.78rem;
+}
+
+.scan-empty {
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; flex:1; text-align:center; gap:10px; padding:60px 20px;
+}
+.scan-empty-icon { font-size:3rem; color:var(--line-strong); }
+.scan-empty h3 { font-family:var(--font-head); font-size:1.2rem; color:var(--t2); }
+.scan-empty p  { font-size:0.88rem; color:var(--t3); line-height:1.6; }

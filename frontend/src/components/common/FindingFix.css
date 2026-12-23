@@ -1,0 +1,12 @@
+.ff{margin-top:8px}
+.ff-btn{background:var(--agent);color:var(--bg);border:0;border-radius:6px;padding:5px 12px;font:600 12px 'Inter Variable',sans-serif;cursor:pointer}
+.ff-btn:hover{background:var(--agent)}
+.ff-link{background:none;border:0;color:var(--warn);cursor:pointer;font-size:12px;margin-left:10px;text-decoration:underline}
+.ff-work{color:var(--warn);font-size:12px}
+.ff-fail{color:var(--danger);font-size:12px}
+.ff-ok{color:var(--ok);font-size:12px}
+.ff-sum{color:var(--t2);font-size:12px;margin:0 0 6px}
+.ff-diff{background:var(--bg);border:1px solid var(--raised);border-radius:6px;padding:8px;margin:0 0 8px;font:11.5px/1.5 'JetBrains Mono Variable',monospace;max-height:260px;overflow:auto;white-space:pre-wrap}
+.ff-add{background:color-mix(in srgb, var(--ok) 14%, transparent);color:var(--ok)}
+.ff-del{background:color-mix(in srgb, var(--danger) 14%, transparent);color:var(--danger)}
+.ff-ctx{color:var(--t3)}

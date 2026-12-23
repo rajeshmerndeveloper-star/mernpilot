@@ -1,0 +1,75 @@
+.file-history-wrap { position: relative; }
+
+.editor-history-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--t3);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 4px 9px;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.editor-history-btn:hover { color: var(--warn); border-color: var(--warn); }
+
+.file-history-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 320px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  z-index: 50;
+}
+.fh-header {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--t1);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.fh-empty {
+  font-size: 0.75rem;
+  color: var(--t4);
+  padding: 20px 14px;
+  line-height: 1.5;
+}
+.fh-list { display: flex; flex-direction: column; }
+.fh-row {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.fh-row:last-child { border-bottom: none; }
+.fh-row-main { display: flex; align-items: center; justify-content: space-between; }
+.fh-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+.src-ai      { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.src-manual  { color: var(--agent); background: color-mix(in srgb, var(--agent) 10%, transparent); }
+.src-restore { color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); }
+.fh-time { font-size: 0.7rem; color: var(--t4); font-family: var(--font-mono); }
+.fh-label { font-size: 0.72rem; color: var(--t3); line-height: 1.4; }
+.fh-restore-btn {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  color: var(--t2);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 3px 9px;
+  margin-top: 2px;
+  transition: all 0.15s;
+}
+.fh-restore-btn:hover:not(:disabled) { color: var(--ok); border-color: var(--ok); }
+.fh-restore-btn:disabled { opacity: 0.6; }

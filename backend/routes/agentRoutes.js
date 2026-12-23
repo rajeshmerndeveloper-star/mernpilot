@@ -1,0 +1,12 @@
+const router = require('express').Router()
+const { protect } = require('../middleware/authMiddleware')
+const { agentRun, agentStream, applyAgentFixes, rollbackAgentFixes, testUrl, agentFeedback, agentMetrics } = require('../controllers/agentController')
+router.use(protect)
+router.post('/',          agentRun)
+router.post('/stream',    agentStream)
+router.post('/apply',     applyAgentFixes)
+router.post('/rollback',  rollbackAgentFixes)
+router.post('/test-url',  testUrl)
+router.post('/feedback',  agentFeedback)
+router.get('/metrics',    agentMetrics)
+module.exports = router

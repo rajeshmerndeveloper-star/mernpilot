@@ -1,0 +1,51 @@
+/* Terminal dock — quiet chrome, one accent (cyan). Status colour only where it carries meaning. */
+.trm { height:100%; display:flex; flex-direction:column; min-height:0; background:var(--panel); font-family:var(--font-ui); color:var(--t2) }
+.trm-bar { display:flex; align-items:stretch; justify-content:space-between; gap:8px; height:36px; flex:none; background:var(--panel); border-bottom:1px solid var(--line); padding:0 6px 0 0 }
+.trm-tabs { display:flex; align-items:stretch; min-width:0; overflow-x:auto; scrollbar-width:none }
+.trm-tabs::-webkit-scrollbar { display:none }
+.trm-tab { position:relative; display:flex; align-items:center; gap:8px; padding:0 8px 0 14px; max-width:200px; color:var(--t3); font:500 12px var(--font-ui); cursor:pointer; border-right:1px solid var(--line); white-space:nowrap }
+.trm-tab:hover { color:var(--t1); background:color-mix(in srgb, var(--t1) 2%, transparent) }
+.trm-tab.on { color:var(--t1); background:var(--bg) }
+.trm-tab.on::before { content:''; position:absolute; left:0; right:0; top:0; height:2px; background:var(--agent) }
+.trm-tab-title { overflow:hidden; text-overflow:ellipsis; font-family:var(--font-mono); font-size:11.5px }
+.trm-tab-x { display:grid; place-items:center; width:18px; height:18px; border-radius:4px; border:none; background:transparent; color:var(--t4); cursor:pointer; opacity:0 }
+.trm-tab:hover .trm-tab-x, .trm-tab.on .trm-tab-x { opacity:1 } .trm-tab-x:hover { background:var(--raised); color:var(--t1) }
+.trm-dot { width:6px; height:6px; border-radius:50%; background:var(--t4); flex:none }
+.trm-dot.run { background:var(--agent); animation:trmPulse 1.3s ease-in-out infinite } .trm-dot.fail { background:var(--danger) } .trm-dot.dead { background:transparent; border:1px solid var(--t4) }
+@keyframes trmPulse { 50% { opacity:.3 } }
+@media (prefers-reduced-motion: reduce) { .trm-dot.run { animation:none } }
+
+.trm-tools { display:flex; align-items:center; gap:2px; flex:none }
+.trm-sep { width:1px; height:16px; background:var(--line); margin:0 6px }
+.trm-icon { display:inline-flex; align-items:center; justify-content:center; gap:2px; min-width:26px; height:26px; padding:0 6px; border-radius:6px; border:none; background:transparent; color:var(--t3); cursor:pointer; font:600 11px var(--font-ui) }
+.trm-icon:hover:not(:disabled) { background:var(--raised); color:var(--t1) } .trm-icon:disabled { opacity:.35; cursor:not-allowed } .trm-icon:focus-visible, .trm-run:focus-visible, .trm-stop:focus-visible { outline:2px solid var(--agent); outline-offset:1px }
+.trm-icon.txt { padding:0 7px }
+.trm-run { display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 9px; border-radius:6px; border:1px solid var(--line-strong); background:transparent; color:var(--t1); cursor:pointer; font:600 12px var(--font-ui) }
+.trm-run:hover { border-color:var(--agent); color:var(--agent) }
+.trm-stop { display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 10px; margin-right:6px; border-radius:6px; border:1px solid color-mix(in srgb, var(--danger) 50%, transparent); background:color-mix(in srgb, var(--danger) 8%, transparent); color:var(--danger); cursor:pointer; font:600 12px var(--font-ui) }
+.trm-stop:hover { background:color-mix(in srgb, var(--danger) 18%, transparent) }
+.trm-url { display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 8px; margin-right:6px; border-radius:11px; background:color-mix(in srgb, var(--agent) 10%, transparent); color:var(--agent); text-decoration:none; font:11.5px var(--font-mono) }
+.trm-url:hover { background:color-mix(in srgb, var(--agent) 20%, transparent) }
+
+.trm-menu-wrap { position:relative }
+.trm-menu { position:absolute; right:0; top:calc(100% + 6px); z-index:50; width:340px; max-height:360px; overflow-y:auto; padding:6px; background:var(--panel); border:1px solid var(--line-strong); border-radius:10px; box-shadow:0 18px 50px rgba(0,0,0,.55) }
+.trm-menu-note { padding:12px; color:var(--t3); font-size:12px }
+.trm-group + .trm-group { margin-top:6px; padding-top:6px; border-top:1px solid var(--line) }
+.trm-group-h { display:flex; gap:8px; align-items:baseline; padding:4px 8px; color:var(--t3); font:600 10.5px var(--font-ui);  }
+.trm-group-h em { font:11px var(--font-mono); text-transform:none; letter-spacing:0; color:var(--t4); font-style:normal }
+.trm-item { display:flex; justify-content:space-between; align-items:baseline; gap:14px; width:100%; padding:6px 8px; border-radius:6px; border:none; background:transparent; color:var(--t1); text-align:left; cursor:pointer; font:12.5px var(--font-mono) }
+.trm-item small { color:var(--t4); font:11px var(--font-mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:60% } .trm-item:hover { background:var(--raised) }
+.trm-item.warn { color:var(--warn) } .trm-item.warn small { color:var(--t3) }
+
+.trm-stack { flex:1; min-height:0; position:relative; background:var(--bg) }
+.trm-session { position:absolute; inset:0; flex-direction:column; min-height:0 }
+.trm-body-wrap { position:relative; flex:1; min-height:0 }
+.trm-body { position:absolute; inset:0; padding:6px 0 0 12px; box-sizing:border-box }
+.trm-body .xterm { height:100% } .trm-body .xterm-viewport { background:transparent !important }
+.trm-error { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 12px; background:color-mix(in srgb, var(--warn) 10%, transparent); border-bottom:1px solid color-mix(in srgb, var(--warn) 35%, transparent); color:var(--warn); font-size:12px }
+.trm-error b { font-weight:600 } .trm-error-actions { display:flex; gap:6px; align-items:center }
+.trm-btn-accent { height:24px; padding:0 10px; border-radius:6px; border:1px solid var(--warn); background:transparent; color:var(--warn); cursor:pointer; font:600 11.5px var(--font-ui) }
+.trm-btn-accent:hover { background:color-mix(in srgb, var(--warn) 15%, transparent) }
+.trm-search { position:absolute; top:8px; right:18px; z-index:5; display:flex; align-items:center; gap:2px; padding:4px; background:var(--panel); border:1px solid var(--line-strong); border-radius:8px; box-shadow:0 8px 24px rgba(0,0,0,.45) }
+.trm-search input { width:180px; height:24px; padding:0 8px; background:var(--sunken); border:1px solid var(--line); border-radius:5px; color:var(--t1); font:12px var(--font-mono); outline:none }
+.trm-search input:focus { border-color:var(--agent) }

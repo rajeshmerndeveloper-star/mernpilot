@@ -1,0 +1,21 @@
+/* Loaded after every component sheet so all screens share one rule: amber = the action you take, cyan = the agent working */
+.tm-primary,.cp-primary,.ag-btn.primary,.ag-send,.ie-btn.primary,.btn-scan,.btn-perf-scan,.btn-diagnose,.btn-send,.btn-send-chat,.gp-btn-primary,.gp-btn-commit,.cp-input button.cp-primary {
+  background:var(--accent) !important; color:var(--on-accent) !important; border-color:var(--accent) !important; box-shadow:none !important;
+}
+.tm-primary:disabled,.cp-primary:disabled,.ag-send:disabled,.btn-diagnose:disabled,.btn-send-chat:disabled,.gp-btn-commit:disabled { opacity:.45; }
+
+/* toolbars stay on one line and scroll when the window is narrow */
+.editor-info-bar { overflow-x:auto; overflow-y:hidden; scrollbar-width:none; }
+.editor-info-bar button,.editor-info-bar select { white-space:nowrap; flex:none; }
+.cp-title { display:none; }
+.cp-top { justify-content:flex-end; }
+.cp-copy { display:inline-flex; align-items:center; gap:5px; margin-top:6px; font-size:11.5px; color:var(--t3); }
+.cp-copy:hover { color:var(--agent); }
+.cp-spin { animation:spin .8s linear infinite; color:var(--agent); }
+.cp-tool button > svg { color:var(--agent); }
+.cp-ib { display:inline-flex; align-items:center; gap:6px; }
+.gp-root,.gp-header { background-image:none !important; }
+.ov-composer textarea:focus-visible { outline:none; }
+.editor-path { min-width:0; }
+.ov-composer textarea:focus,.pal-input input:focus,.dash-search input:focus { box-shadow:none; }
+.cp .cp-top select { width:auto; min-width:160px; max-width:220px; }

@@ -1,0 +1,20 @@
+.tp-grid { grid-template-columns:1fr minmax(260px,340px) }
+.tp-btns { display:flex; gap:8px; margin-left:auto; text-transform:none; letter-spacing:0 }
+.tp-editor { width:100%; box-sizing:border-box; min-height:520px; resize:vertical; background:var(--sunken); color:var(--t1); border:1px solid var(--line); border-radius:8px; padding:14px; font:13px/1.6 var(--font-mono); outline:none }
+.tp-editor:focus { border-color:var(--agent) }
+.tp-doc { max-height:560px; overflow-y:auto } .tp-doc .tm-md { max-width:none } .tp-doc .tm-md pre { max-height:340px }
+.lm-tip code, .lm-dim code { font:11.5px var(--font-mono); background:var(--sunken); color:var(--agent); padding:1px 5px; border-radius:4px }
+.tp-v { font:600 10px var(--font-ui) !important; min-width:88px !important;   padding:2px 6px; border-radius:10px; background:var(--sunken); font-style:normal }
+.tp-v.approved { color:var(--ok) } .tp-v.changes { color:var(--warn) } .tp-v.rejected { color:var(--danger) } .tp-v.none { color:var(--t3) }
+@media (max-width:900px) { .tp-grid { grid-template-columns:1fr } }
+
+/* memory */
+.mem-add { display:flex; gap:8px; margin:10px 0 14px } .mem-add input { flex:1; min-width:0 } .mem-add select { width:auto; flex:none }
+.mem-list { list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; gap:6px }
+.mem-list li { display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--panel) }
+.mem-text { flex:1; min-width:0; font-size:13px; line-height:1.4 } .mem-list time { color:var(--t3); font:500 11px var(--font-code, monospace); flex:none }
+.mem-kind { flex:none; width:64px; text-align:center; font:600 10px var(--font-ui);   padding:2px 0; border-radius:5px; border:1px solid var(--line); color:var(--t3) }
+.mem-kind.k-rule { color:var(--agent); border-color:color-mix(in srgb, var(--agent) 45%, transparent) } .mem-kind.k-gotcha { color:var(--warn); border-color:color-mix(in srgb, var(--warn) 45%, transparent) }
+.mem-x { flex:none; background:none; border:0; color:var(--t3); cursor:pointer; padding:2px 6px; border-radius:5px } .mem-x:hover { color:var(--danger) } .mem-x:focus-visible { outline:2px solid var(--agent) }
+.mem-list.auto li { opacity:.8 }
+.lm-hint { color:var(--t3); font-size:12.5px; line-height:1.5; margin:6px 0 }

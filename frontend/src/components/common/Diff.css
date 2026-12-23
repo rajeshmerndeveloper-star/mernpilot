@@ -1,0 +1,14 @@
+.df { border:1px solid var(--line); border-radius:8px; margin:8px 0; background:var(--panel); overflow:hidden }
+.df.off { opacity:.55 }
+.df-head { display:flex; align-items:center; background:var(--sunken) }
+.df-check { margin:0 0 0 12px; accent-color:var(--agent); width:14px; height:14px; cursor:pointer }
+.df-toggle { flex:1; min-width:0; display:flex; gap:10px; align-items:center; padding:8px 12px; background:none; border:none; color:var(--t1); cursor:pointer; font:500 12.5px var(--font-mono); text-align:left }
+.df-toggle:focus-visible { outline:2px solid var(--agent); outline-offset:-2px }
+.df-caret { color:var(--t3); width:10px } .df-file { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1 }
+.df-tag { font:600 10px var(--font-ui);   color:var(--ok); border:1px solid currentColor; border-radius:4px; padding:1px 5px }
+.df-tag.mute { color:var(--t3) }
+.df-add { color:var(--ok) } .df-del { color:var(--danger) }
+.df-body { margin:0; padding:6px 0; overflow:auto; max-height:420px; font:12px/1.55 var(--font-mono) }
+.df-body .ln { padding:0 12px; white-space:pre; color:var(--t2) }
+.df-body .ln.add { background:color-mix(in srgb, var(--ok) 12%, transparent); color:var(--ok) } .df-body .ln.del { background:color-mix(in srgb, var(--danger) 12%, transparent); color:var(--danger) }
+.df-body .ln.hunk { color:var(--agent); background:color-mix(in srgb, var(--agent) 6%, transparent) }
